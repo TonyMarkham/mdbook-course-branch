@@ -51,7 +51,7 @@ fn given_a_folder_inside_a_project_when_initialised_then_the_whole_book_is_made_
     fs::create_dir_all(&inside).unwrap();
 
     // when
-    init(&inside).unwrap();
+    init(&inside, None).unwrap();
 
     // then
     let book = project.path().join(BOOK);
@@ -85,7 +85,7 @@ fn given_part_of_a_book_when_initialised_then_nothing_is_written() {
     fs::write(book.join("src/SUMMARY.md"), "mine").unwrap();
 
     // when
-    let error = init(project.path()).unwrap_err();
+    let error = init(project.path(), None).unwrap_err();
 
     // then
     assert!(error.to_string().contains("already there"), "{error}");
@@ -102,7 +102,7 @@ fn given_no_settings_when_initialised_then_the_error_names_the_stub_command() {
     let project = project();
 
     // when
-    let error = init(project.path()).unwrap_err();
+    let error = init(project.path(), None).unwrap_err();
 
     // then
     assert!(error.to_string().contains("stub command"), "{error}");
@@ -115,7 +115,7 @@ fn given_a_bad_book_folder_when_initialised_then_nothing_is_written() {
         let project = project_with(&format!("book = \"{book}\"\ncourse_title = \"t\"\n"));
 
         // when
-        let result = init(project.path());
+        let result = init(project.path(), None);
 
         // then
         assert!(result.is_err(), "{book}");
@@ -130,7 +130,7 @@ fn given_a_bad_title_when_initialised_then_nothing_is_written() {
         let project = project_with(&format!("book = \"book\"\n{title}\n"));
 
         // when
-        let error = init(project.path()).unwrap_err();
+        let error = init(project.path(), None).unwrap_err();
 
         // then
         assert!(error.to_string().contains("course_title"), "{error}");
@@ -144,7 +144,7 @@ fn given_a_title_with_quotes_when_initialised_then_the_book_can_be_read() {
     let project = project_with("book = \"book\"\ncourse_title = 'Say \"hi\"'\n");
 
     // when
-    init(project.path()).unwrap();
+    init(project.path(), None).unwrap();
 
     // then
     let config = read_toml(project.path().join("book/book.toml"));

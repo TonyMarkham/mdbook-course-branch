@@ -15,6 +15,21 @@ pub(crate) const STUB: &str = include_str!("../stub/settings.toml");
 /// The settings that name the book's folder and title.
 pub(crate) const BOOK_KEY: &str = "book";
 pub(crate) const TITLE_KEY: &str = "course_title";
+/// The other settings, at the top, in a section, and in a lecture.
+pub(crate) const BASE_KEY: &str = "base";
+pub(crate) const EXCLUDE_KEY: &str = "exclude";
+pub(crate) const GENERATED_KEY: &str = "generated";
+pub(crate) const SECTION_KEY: &str = "section";
+pub(crate) const SECTION_TITLE_KEY: &str = "section_title";
+pub(crate) const LECTURE_KEY: &str = "lecture";
+pub(crate) const LECTURE_TITLE_KEY: &str = "lecture_title";
+pub(crate) const BRANCH_KEY: &str = "branch";
+pub(crate) const CHANGES_DOC_KEY: &str = "changes_doc";
+pub(crate) const FINISHED_DOC_KEY: &str = "finished_doc";
+pub(crate) const FINISHED_TITLE_KEY: &str = "finished_title";
+/// What a page's file and folders can't have in their names: Windows refuses
+/// all but the last two, which mean something else in a web address.
+pub(crate) const NOT_IN_FILE_NAMES: &str = "<>:\"/\\|?*#%";
 
 /// A new book's `book.toml`. `TITLE_PLACEHOLDER` is where its own title goes.
 pub(crate) const NEW_BOOK_CONFIG: &str = include_str!("../init/book/book.toml");

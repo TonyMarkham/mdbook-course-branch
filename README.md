@@ -4,8 +4,7 @@ For authors of coding courses whose lectures are git branches. It compares a lec
 before it, and writes the lecture's pages in an [mdBook](https://rust-lang.github.io/mdBook/): the changes, edit
 by edit, and the finished code.
 
-`stub` and `init`, below, start a course from `.mdbook-course-branch/settings.toml`. Adding a lecture doesn't read
-that file yet: it still uses the older `course-branch.toml`, which [DESIGN.md](DESIGN.md) describes.
+The course is described in `.mdbook-course-branch/settings.toml`. [DESIGN.md](DESIGN.md) has the details.
 
 ## Add it to a course
 
@@ -82,3 +81,23 @@ Both commands work from any folder in the course.
    ```
 
 Neither command replaces a file that is already there.
+
+## Add a lecture
+
+Check out the lecture's branch, and run the command with no arguments:
+
+```shell
+mdbook-course-branch
+```
+
+It finds the branch in `settings.toml`, compares your files as they are now with the lecture above it, or with
+`base` for the first one, and writes the lecture's two pages. The lecture is added to `SUMMARY.md` if it isn't
+there. If the branch isn't in the settings, nothing is written.
+
+To use other settings, here or with `init`:
+
+```shell
+mdbook-course-branch --settings path/to/settings.toml
+```
+
+A book that has a `course-branch.toml` can still be named instead: `mdbook-course-branch <BOOK> [BRANCH]`.

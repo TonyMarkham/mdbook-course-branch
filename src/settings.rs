@@ -37,6 +37,15 @@ impl Settings {
         Ok(settings)
     }
 
+    /// Settings with no layout, which only leave files out.
+    pub(crate) const fn leaving_out(exclude: Vec<String>, generated: Vec<String>) -> Self {
+        Self {
+            exclude,
+            generated,
+            sections: Vec::new(),
+        }
+    }
+
     pub(crate) fn sections(&self) -> &[Section] {
         &self.sections
     }

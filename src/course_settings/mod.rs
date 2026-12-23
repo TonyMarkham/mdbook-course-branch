@@ -3,19 +3,16 @@ mod builder;
 // -------------------------------------------------------------------------- //
 
 use crate::{
-    MdbookCourseBranchError, MdbookCourseBranchResult,
-    constants::{BOOK_KEY, COURSE_FOLDER, COURSE_SETTINGS_FILE, TITLE_KEY},
+    MdbookCourseBranchResult,
+    constants::{BOOK_KEY, TITLE_KEY},
     course_settings::builder::Builder,
+    names::Names,
 };
 
-use std::{
-    fs,
-    io::ErrorKind,
-    path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 use toml::Table;
 
-/// What `.mdbook-course-branch/settings.toml` says.
+/// What `settings.toml` says about a new book.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct CourseSettings {
     book: PathBuf,
@@ -27,32 +24,13 @@ impl CourseSettings {
         Builder::default()
     }
 
-    /// Reads the settings of the project at `root`.
-    pub(crate) fn read(root: &Path) -> MdbookCourseBranchResult<Self> {
-        let file = root.join(COURSE_FOLDER).join(COURSE_SETTINGS_FILE);
-        let text = fs::read_to_string(&file).map_err(|e| {
-            MdbookCourseBranchError::book(if e.kind() == ErrorKind::NotFound {
-                format!(
-                    "there is no {}: the stub command makes one to start from",
-                    file.display()
-                )
-            } else {
-                format!("failed to read {}: {e}", file.display())
-            })
-        })?;
-        let settings: Table = text.parse().map_err(|e| {
-            MdbookCourseBranchError::book(format!("failed to read {}: {e}", file.display()))
-        })?;
+    pub(crate) fn read(settings: &Table) -> MdbookCourseBranchResult<Self> {
+        let names = Names::new(settings);
 
-        let mut builder = Self::builder();
-        if let Some(book) = settings.get(BOOK_KEY).and_then(toml::Value::as_str) {
-            builder = builder.book(book.to_owned());
-        }
-        if let Some(title) = settings.get(TITLE_KEY).and_then(toml::Value::as_str) {
-            builder = builder.course_title(title.to_owned());
-        }
-
-        builder.build()
+        Self::builder()
+            .book(names.text(BOOK_KEY)?)
+            .course_title(names.text(TITLE_KEY)?)
+            .build()
     }
 
     /// The folder that holds `book.toml`, from the project's root.

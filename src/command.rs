@@ -1,4 +1,5 @@
 use clap::Subcommand;
+use std::path::PathBuf;
 
 #[derive(Debug, Subcommand)]
 pub(crate) enum Command {
@@ -7,5 +8,9 @@ pub(crate) enum Command {
     Stub,
     /// Make the mdBook that settings.toml names, with one page to start
     /// from and no lectures. If any of its files is already there, nothing is written.
-    Init,
+    Init {
+        /// Settings to use in place of .mdbook-course-branch/settings.toml.
+        #[arg(long, value_name = "PATH")]
+        settings: Option<PathBuf>,
+    },
 }

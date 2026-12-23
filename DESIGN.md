@@ -23,12 +23,36 @@ This makes the mdBook in the folder that `book` in `settings.toml` names: a `boo
 the files in `src/init/book/`, built into the command. If any of the files is already there, nothing is written.
 
 `init` reads only `book` and `course_title`. It ignores the sections on purpose, as a lecture is listed only once it has been
-added from its branch. The other settings are for the next version of the command. Until then,
-`course-branch.toml` is still what adding a lecture reads.
+added from its branch.
 
-## Adding a lecture
+## Adding a lecture from `settings.toml`
 
 With the lecture's branch checked out:
+
+```text
+mdbook-course-branch
+```
+
+- **Only the checked-out branch is used,** from its files as they are now. If it isn't a lecture's branch in the
+  settings, nothing is written.
+- **It is compared with the lecture above it** in the settings, in the section before if need be. The first is
+  compared with `base`.
+- **Its two pages go in a folder named after the section and the lecture:**
+  `<section_title>/<lecture_title>/`, holding `changes_doc` and `finished_doc`. The titles are used as written, so
+  one that can't be a folder's name is refused.
+- **It is added to `SUMMARY.md`** in its place in the course, if it isn't there. No other line changes.
+- **A name in braces,** such as `{root}`, is filled in from the lecture's settings, then its section's, then those
+  at the top. One that isn't there is refused.
+- **`exclude` and `generated`** name files a student doesn't type, as described below. The book and
+  `.mdbook-course-branch/` are always left out.
+
+`--settings <PATH>` uses another file in place of `.mdbook-course-branch/settings.toml`, here and with `init`. Paths
+in it are still from the root of the repository.
+
+## Adding a lecture from `course-branch.toml`
+
+A book can be named instead, with its layout in a `course-branch.toml` of its own. With the lecture's branch
+checked out:
 
 ```text
 mdbook-course-branch docs/coding-book
@@ -43,7 +67,7 @@ last commit.
 One run makes one lecture's two pages, and lists them in `SUMMARY.md`. Pages that are already right are not
 written again, and no other lecture's pages are touched. mdBook then builds the book as it would any other.
 
-## The course's layout
+## The layout in `course-branch.toml`
 
 `course-branch.toml`, beside the book's `book.toml`, lists the sections, their lectures and the branch of
 each, in order:
@@ -153,12 +177,16 @@ a section's name open it. The CSS and JavaScript are in `src/init/book/assets/`,
 
 | Module | Holds |
 | --- | --- |
-| `run` | Adding a lecture to a book. |
+| `add_current` | Adding the checked-out lecture, from `settings.toml`. |
+| `run` | Adding a lecture to a book, from its `course-branch.toml`. |
 | `stub` | Adding a `settings.toml`, and the text it starts with. |
 | `init` | Making a new book. |
-| `course_settings` | What `settings.toml` says. |
+| `settings_table`, `names` | Reading `settings.toml`, and filling in names such as `{root}`. |
+| `course`, `course_lecture` | The course in `settings.toml`. |
+| `course_settings` | What `settings.toml` says about a new book. |
+| `course_summary` | Adding one lecture to `SUMMARY.md`. |
 | `cli`, `command` | The command line. |
-| `summary` | Putting the course in `SUMMARY.md`. |
+| `summary` | Putting the course in `course-branch.toml` in `SUMMARY.md`. |
 | `git`, `raw_change`, `hunk` | Reading the repository, and what differs between branches and between files. |
 | `settings`, `section`, `listed_lecture` | What `course-branch.toml` says. |
 | `lecture`, `group` | A lecture's changes and its finished files, grouped by crate. |
@@ -169,6 +197,5 @@ a section's name open it. The CSS and JavaScript are in `src/init/book/assets/`,
 
 ## Still to do
 
-1. Adding a lecture from `.mdbook-course-branch/settings.toml`, in place of `course-branch.toml`.
-2. The licence: `MIT`, or `MIT OR Apache-2.0`, which is usual for Rust.
-3. A few real lectures, then publish. A published version can't be replaced, only withdrawn.
+1. The licence: `MIT`, or `MIT OR Apache-2.0`, which is usual for Rust.
+2. A few real lectures, then publish. A published version can't be replaced, only withdrawn.

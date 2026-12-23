@@ -1,8 +1,8 @@
 use crate::{
     MdbookCourseBranchError, MdbookCourseBranchResult,
     constants::{
-        BOOK_FILE, COURSE_FOLDER, DEFAULT_SOURCE_FOLDER, FINISHED_SUFFIX, PAGE_NOTE, PAGE_SUFFIX,
-        SETTINGS_FILE, SUMMARY_FILE,
+        BOOK_FILE, COURSE_FOLDER, DEFAULT_SOURCE_FOLDER, FINISHED_NAME, FINISHED_SUFFIX, PAGE_NOTE,
+        PAGE_SUFFIX, SETTINGS_FILE, SUMMARY_FILE,
     },
     git::Git,
     lecture::Lecture,
@@ -65,7 +65,10 @@ pub fn add(book: &Path, branch: Option<&str>) -> MdbookCourseBranchResult<String
         listed.title,
         changes_html(&lecture.changes)
     );
-    let finished = format!("{PAGE_NOTE}\n{}", finished_page(&lecture.finished));
+    let finished = format!(
+        "{PAGE_NOTE}\n{}",
+        finished_page(FINISHED_NAME, &lecture.finished)
+    );
 
     let page = |branch: &str| source.join(format!("{branch}{PAGE_SUFFIX}"));
     let summary_file = source.join(SUMMARY_FILE);
@@ -95,7 +98,7 @@ pub fn add(book: &Path, branch: Option<&str>) -> MdbookCourseBranchResult<String
 }
 
 /// Where the book keeps its pages, which `book.toml` can change.
-fn source_folder(book: &Path) -> MdbookCourseBranchResult<PathBuf> {
+pub(crate) fn source_folder(book: &Path) -> MdbookCourseBranchResult<PathBuf> {
     let file = book.join(BOOK_FILE);
     let settings: Table = read(&file)?.parse().map_err(|e| {
         MdbookCourseBranchError::book(format!("failed to read {}: {e}", file.display()))
@@ -109,7 +112,7 @@ fn source_folder(book: &Path) -> MdbookCourseBranchResult<PathBuf> {
     Ok(book.join(folder))
 }
 
-fn read(file: &Path) -> MdbookCourseBranchResult<String> {
+pub(crate) fn read(file: &Path) -> MdbookCourseBranchResult<String> {
     fs::read_to_string(file).map_err(|e| {
         MdbookCourseBranchError::book(format!("failed to read {}: {e}", file.display()))
     })
@@ -117,7 +120,7 @@ fn read(file: &Path) -> MdbookCourseBranchResult<String> {
 
 /// Leaves a file that already has this text alone, so that mdBook doesn't build
 /// the book again for nothing.
-fn write_if_changed(file: &Path, text: &str) -> MdbookCourseBranchResult<bool> {
+pub(crate) fn write_if_changed(file: &Path, text: &str) -> MdbookCourseBranchResult<bool> {
     let is_same = fs::read(file).is_ok_and(|old| old == text.as_bytes());
     if !is_same {
         write(file, text)?;

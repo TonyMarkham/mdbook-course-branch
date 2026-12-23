@@ -1,5 +1,4 @@
 use crate::{
-    constants::FINISHED_NAME,
     finished_file::FinishedFile,
     group::Group,
     render::{crate_html::crate_html, tag::tag},
@@ -9,7 +8,7 @@ use crate::{
 
 /// The page that ends a lecture: every file in the project, with the whole text
 /// of those the lecture changed.
-pub(crate) fn finished_page(groups: &[Group<FinishedFile>]) -> String {
+pub(crate) fn finished_page(title: &str, groups: &[Group<FinishedFile>]) -> String {
     let mut crates = String::new();
     let mut entries = String::new();
     let mut count = 0;
@@ -33,7 +32,7 @@ pub(crate) fn finished_page(groups: &[Group<FinishedFile>]) -> String {
     }
 
     format!(
-        "# {FINISHED_NAME}\n\n\
+        "# {title}\n\n\
          <nav class=\"course-files\" aria-label=\"Project files\">\n\
          <div class=\"course-panel\">\n\
          <div class=\"course-head\"><span class=\"course-title\">Project files</span></div>\n\

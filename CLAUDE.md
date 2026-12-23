@@ -43,9 +43,12 @@ easily missed:
 
 ## Architecture
 
-`main.rs` only parses arguments, with clap, for the library's three public functions. `stub::stub` writes a starter
+`main.rs` only parses arguments, with clap, for the library's four public functions. `stub::stub` writes a starter
 `.mdbook-course-branch/settings.toml`. `init::init` makes the empty book it names, from the files of `src/init/book/`,
-which are built in: changing them changes every new book. `run::add` adds a lecture:
+which are built in: changing them changes every new book. 
+`add_current::add_current` adds the checked-out branch's lecture, from that file or the one `--settings` names:
+`Course` reads it, `Names` fills in `{names}`, and `course_summary` adds one entry to `SUMMARY.md`. `run::add` adds a
+lecture from a book's own `course-branch.toml`. From `Git` on, both work the same way:
 
 1. `Settings` reads the book's `course-branch.toml` and finds the lecture and the one before it.
 2. `Git`, over the `git2` crate, finds the files of both sides, each named by a tree's `Oid`. The previous lecture is always its last commit, or an empty tree for the first.

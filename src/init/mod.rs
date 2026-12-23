@@ -6,6 +6,7 @@ use crate::{
     },
     course_settings::CourseSettings,
     git::Git,
+    settings_table::settings_table,
 };
 
 use std::{
@@ -14,7 +15,8 @@ use std::{
     path::{Path, PathBuf},
 };
 
-/// Makes the mdBook that `.mdbook-course-branch/settings.toml` names, with a
+/// Makes the mdBook that the course's settings name: the file `settings` names,
+/// or `.mdbook-course-branch/settings.toml`. The book is made with a
 /// `README.md` for the author to write, and gives its folder. `folder` is
 /// anywhere in the project.
 ///
@@ -25,10 +27,10 @@ use std::{
 ///
 /// When there are no settings, or a file can't be written. If any file of the
 /// new book is already there, nothing is written.
-pub fn init(folder: &Path) -> MdbookCourseBranchResult<PathBuf> {
+pub fn init(folder: &Path, settings: Option<&Path>) -> MdbookCourseBranchResult<PathBuf> {
     let git = Git::open(folder)?;
     let root = git.root()?;
-    let settings = CourseSettings::read(root)?;
+    let settings = CourseSettings::read(&settings_table(root, settings)?)?;
     let book = root.join(settings.book());
 
     let title = settings.course_title();
