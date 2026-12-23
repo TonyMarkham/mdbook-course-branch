@@ -1,0 +1,4 @@
+/* This book's own settings. A narrower chapter list leaves room for the code. */
+:root {
+  --sidebar-target-width: 300px;
+}

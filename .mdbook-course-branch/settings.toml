@@ -1,0 +1,42 @@
+# .mdbook-course-branch/settings.toml
+# Paths are relative to the root of the git repository.
+
+# The mdBook to write to: the folder that holds book.toml.
+book = "docs/mdbook/coding-book"
+
+# The title of a new book, and of its first page.
+course_title = "My Course"
+
+# What every branch name in the course starts with. Write it as {root} below.
+root = "course"
+
+# The first lecture builds on this branch.
+base = "{root}/00-blank"
+
+# Files on no page. A name with no "/" means that file in any folder, and a name
+# ending in "/" means everything in that folder. The book and
+# .mdbook-course-branch/ are always left out.
+exclude = [
+    ".claude/",
+    "docs/",
+    "Cargo.lock"
+]
+
+# The course, in order. Each lecture builds on the one above it, in the section
+# before if need be.
+
+[[section]]
+section_index = "01"
+section_title_text = "Getting Started"
+section_title = "S{section_index} - {section_title_text}"
+lecture = [
+    {
+        lecture_index = "01",
+        lecture_title_text = "Getting Started",
+        lecture_title = "S{section_index} - L{lecture_index} - {lecture_title_text}",
+        branch = "{root}/S{section_index}-L{lecture_index}",
+        changes_doc = "changes.md",
+        finished_doc = "code.md",
+        finished_title = "Code",
+    },
+]

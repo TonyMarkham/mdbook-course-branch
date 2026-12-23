@@ -1,0 +1,41 @@
+[book]
+title = "My Course"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+# A SUMMARY.md entry with no matching file fails the build instead of
+# silently creating an empty page.
+create-missing = false
+# No preprocessors: one of them would act on a link helper, such as an include,
+# that is in a lecture's code.
+use-default-preprocessors = false
+
+[output.html]
+# "coal" is the Dark theme: see assets/themes.css.
+default-theme = "light"
+preferred-dark-theme = "coal"
+smart-punctuation = true
+definition-lists = true
+admonitions = true
+additional-css = [
+    "assets/layout.css",
+    "assets/callouts.css",
+    "assets/course-branch.css",
+    "assets/themes.css",
+    "assets/book.css",
+]
+additional-js = ["assets/themes.js", "assets/callouts.js", "assets/course-branch.js"]
+# No "1.2." section numbers in the sidebar.
+no-section-label = true
+# The sidebar lists pages only, not the headings inside them.
+sidebar-header-nav = false
+
+[output.html.fold]
+enable = true
+level = 0
+
+# No print page: opening it starts printing straight away.
+[output.html.print]
+enable = false

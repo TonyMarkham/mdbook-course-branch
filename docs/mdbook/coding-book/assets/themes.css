@@ -1,0 +1,223 @@
+/*
+ * The book's three themes: Light, Dark and Rust. themes.js takes the others off
+ * the menu. Dark is mdBook's "coal" under another name, because mdBook's own
+ * script knows coal is dark.
+ *
+ * The page, crate and file colours come from Coolors palettes: Sunny Beach Day
+ * for Light, Deep Sea for Dark and Autumn Harvest for Rust. The edit colours are
+ * chosen to go with them. In all three, create is orange, insert blue, replace
+ * purple, rename mustard and delete code plum. Red and green are kept for the
+ * code, so that it stands out. Only "Delete file" is red too, as it holds no code.
+ *
+ * All text has a contrast of at least 4.5 to 1 with what is behind it.
+ */
+
+.light {
+  --bg: #ffffff;
+  --fg: #1d3640;
+  --links: #1f6596;
+  --inline-code-color: #1d3640;
+  --sidebar-bg: #eef3f4;
+  --sidebar-fg: #1d3640;
+  --sidebar-active: #1f6596;
+  --sidebar-spacer: #cddadd;
+  --icons: #546a72;
+  --icons-hover: #1d3640;
+  --theme-popup-bg: #ffffff;
+  --theme-popup-border: #cddadd;
+  --theme-hover: #e6eef0;
+  --table-border-color: #cddadd;
+  --table-header-bg: #dfe8ea;
+  --table-alternate-bg: #f4f7f8;
+  --quote-bg: #f4f7f8;
+  --quote-border: #cddadd;
+
+  --course-delete-file: #a40e26;
+  --course-tag-changed: #5f6f75;
+  --course-create: #a66031;
+  --course-insert: #3373ab;
+  --course-replace: #7b5ea4;
+  --course-rename: #7d6b00;
+  --course-delete: #914a74;
+  --course-crate: #264653;
+  --course-one-file: #5f6f75;
+  --course-files: #264653;
+  --course-old: #cf222e;
+  --course-old-background: #ffebe9;
+  --course-new: #1a7f37;
+  --course-new-background: #dafbe1;
+
+  --code-background: #f4f7f8;
+  --code-text: #1f2328;
+  --code-comment: #59636e;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-number: #0550ae;
+  --code-name: #6639ba;
+  --code-type: #953800;
+}
+
+.coal {
+  --bg: #0d1b2a;
+  --fg: #e0e1dd;
+  --links: #7fb2e5;
+  --inline-code-color: #e0e1dd;
+  --sidebar-bg: #1b263b;
+  --sidebar-fg: #e0e1dd;
+  --sidebar-active: #7fb2e5;
+  --sidebar-spacer: #33475f;
+  --icons: #8fa3bd;
+  --icons-hover: #e0e1dd;
+  --theme-popup-bg: #1b263b;
+  --theme-popup-border: #415a77;
+  --theme-hover: #24344d;
+  --table-border-color: #33475f;
+  --table-header-bg: #24344d;
+  --table-alternate-bg: #14233a;
+  --quote-bg: #1b263b;
+  --quote-border: #33475f;
+  --searchbar-bg: #1b263b;
+  --searchbar-fg: #e0e1dd;
+  --searchbar-border-color: #778da9;
+  --searchresults-header-fg: #a9b8cc;
+  --searchresults-li-bg: #1b263b;
+
+  --course-delete-file: #b62324;
+  --course-crate-text: #0d1b2a;
+  --course-body-tint: 16%;
+  --course-old-background: #301b1e;
+  --course-new-background: #14291f;
+  --course-create: #ac5e2a;
+  --course-insert: #3179b7;
+  --course-replace: #8262af;
+  --course-rename: #806d00;
+  --course-delete: #9b4c7c;
+  --course-crate: #8fa3bd;
+  --course-one-file: #415a77;
+  --course-files: #8fa3bd;
+  --course-tag-changed: #415a77;
+  --course-old: #f85149;
+  --course-new: #3fb950;
+
+  --code-background: #14233a;
+  --code-text: #e8eaee;
+  --code-comment: #a0aec2;
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-number: #79c0ff;
+  --code-name: #d2a8ff;
+  --code-type: #ffa657;
+
+  --callout-text: #e0e1dd;
+  --callout-note: #1f6feb;
+  --callout-note-background: #111d2e;
+  --callout-tip: #238636;
+  --callout-tip-background: #12261e;
+  --callout-important: #8957e5;
+  --callout-important-background: #211a36;
+  --callout-warning: #9e6a03;
+  --callout-warning-background: #272115;
+  --callout-caution: #b62324;
+  --callout-caution-background: #25171c;
+  --callout-why: #7a5c3e;
+  --callout-why-background: #211c19;
+  --callout-elevated: #415a77;
+  --callout-elevated-background: #14233a;
+}
+
+.rust {
+  --quote-border: #ddc9b4;
+  --quote-bg: #efe1d2;
+  --table-alternate-bg: #f0e3d5;
+  --table-header-bg: #e3d0bb;
+  --table-border-color: #ddc9b4;
+  --bg: #f6ece1;
+  --fg: #3a2517;
+  --links: #1f5f94;
+  --inline-code-color: #4a2c1a;
+  --sidebar-fg: #ebdbb2;
+  --sidebar-active: #fe8019;
+  --scrollbar: #7c6f64;
+  --icons: #6f5a4c;
+  --icons-hover: #3a2517;
+  --theme-popup-bg: #fbf5ee;
+  --theme-popup-border: #b08968;
+  --theme-hover: #e8d9c8;
+  --searchbar-bg: #fbf5ee;
+  --searchbar-fg: #3a2517;
+  --searchresults-header-fg: #504945;
+
+  --course-delete-file: #9d0006;
+  --course-body-tint: 12%;
+  --course-create: #a45721;
+  --course-insert: #236daa;
+  --course-replace: #7656a2;
+  --course-rename: #766604;
+  --course-delete: #8e4170;
+  --course-crate: #4a2c1a;
+  --course-one-file: #6f5a4c;
+  --course-files: #4a2c1a;
+  --course-tag-changed: #6f5a4c;
+  --course-header-text: #ffffff;
+  --course-old: #cf222e;
+  --course-old-background: #ffebe9;
+  --course-new: #1a7f37;
+  --course-new-background: #dafbe1;
+
+  --code-background: #fbf5ee;
+  --code-text: #3a2517;
+  --code-comment: #554c45;
+  --code-keyword: #9d0006;
+  --code-string: #53500a;
+  --code-number: #7d3562;
+  --code-name: #06535f;
+  --code-type: #8a2e03;
+
+  --callout-header-text: #fbf6e4;
+  --callout-text: #3a2517;
+  --callout-note: #076678;
+  --callout-note-background: #d3dcd6;
+  --callout-tip: #5f5b0b;
+  --callout-tip-background: #dcdcc2;
+  --callout-important: #8f3f71;
+  --callout-important-background: #e3d5d3;
+  --callout-warning: #8a5a0f;
+  --callout-warning-background: #ecdfbd;
+  --callout-caution: #9d0006;
+  --callout-caution-background: #ecd3c8;
+  --callout-why: #665c54;
+  --callout-why-background: #e2d9c8;
+  --callout-elevated: #4a2c1a;
+  --callout-elevated-background: #d8d2c8;
+}
+
+/* The page arrows sit on the dark sidebar colour. */
+.rust .nav-wrapper a.mobile-nav-chapters:any-link { color: var(--sidebar-active); }
+
+/* The code colours, in place of mdBook's. */
+html .hljs {
+  background: var(--code-background);
+  color: var(--code-text);
+}
+
+html .hljs :is(.hljs-comment, .hljs-quote) { color: var(--code-comment); }
+
+html .hljs :is(.hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-meta-keyword) {
+  color: var(--code-keyword);
+}
+
+html .hljs :is(.hljs-string, .hljs-regexp, .hljs-symbol, .hljs-link, .hljs-meta-string) {
+  color: var(--code-string);
+}
+
+html .hljs :is(.hljs-number, .hljs-literal, .hljs-meta, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-bullet) {
+  color: var(--code-number);
+}
+
+html .hljs :is(.hljs-title, .hljs-section, .hljs-function, .hljs-name, .hljs-tag, .hljs-selector-id, .hljs-selector-class) {
+  color: var(--code-name);
+}
+
+html .hljs :is(.hljs-type, .hljs-built_in, .hljs-builtin-name, .hljs-class, .hljs-params) {
+  color: var(--code-type);
+}

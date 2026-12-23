@@ -1,0 +1,182 @@
+/*
+ * Callout boxes for mdBook.
+ *
+ * callouts.js turns mdBook's NOTE, TIP, IMPORTANT, WARNING and CAUTION
+ * admonitions, and the [!WHY] and [!ELEVATED] callouts, into boxes like the
+ * os-shells and expected-result blocks: a header in the callout's colour,
+ * holding a collapse chevron, an icon and a label, above a tinted body, with
+ * a 1px outline in the header's colour. Override any --callout-* property in
+ * a book's own stylesheet to change the colours or the corner radius.
+ */
+
+:root {
+  --callout-radius: 1.2rem;
+  --callout-header-text: #ffffff;
+  --callout-text: #1f2328;
+
+  --callout-note: #0969da;
+  --callout-note-background: #ddf4ff;
+  --callout-tip: #1a7f37;
+  --callout-tip-background: #dafbe1;
+  --callout-important: #8250df;
+  --callout-important-background: #fbefff;
+  --callout-warning: #9a6700;
+  --callout-warning-background: #fff8c5;
+  --callout-caution: #cf222e;
+  --callout-caution-background: #ffebe9;
+  --callout-why: #7a5c3e;
+  --callout-why-background: #f6efe7;
+  --callout-elevated: #24292f;
+  --callout-elevated-background: #eef0f3;
+}
+
+.callout--note {
+  --callout-accent: var(--callout-note);
+  --callout-background: var(--callout-note-background);
+}
+
+.callout--tip {
+  --callout-accent: var(--callout-tip);
+  --callout-background: var(--callout-tip-background);
+}
+
+.callout--important {
+  --callout-accent: var(--callout-important);
+  --callout-background: var(--callout-important-background);
+}
+
+.callout--warning {
+  --callout-accent: var(--callout-warning);
+  --callout-background: var(--callout-warning-background);
+}
+
+.callout--caution {
+  --callout-accent: var(--callout-caution);
+  --callout-background: var(--callout-caution-background);
+}
+
+.callout--why {
+  --callout-accent: var(--callout-why);
+  --callout-background: var(--callout-why-background);
+}
+
+.callout--elevated {
+  --callout-accent: var(--callout-elevated);
+  --callout-background: var(--callout-elevated-background);
+}
+
+.content .callout {
+  max-width: 100%;
+  margin: 1.6rem 0;
+  overflow: hidden;
+  border: 1px solid var(--callout-accent);
+  border-radius: var(--callout-radius);
+}
+
+.callout-header {
+  display: flex;
+  min-height: 4rem;
+  align-items: stretch;
+  background: var(--callout-accent);
+  color: var(--callout-header-text);
+}
+
+.callout-toggle {
+  display: grid;
+  flex: none;
+  width: 4rem;
+  min-height: 4rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-right: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.callout-toggle:hover,
+.callout-toggle:focus-visible {
+  background: color-mix(in srgb, #000000 20%, transparent);
+}
+
+.callout-title {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.callout-icon {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+}
+
+.callout-icon--stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.callout-label {
+  padding: 0.8rem 1.2rem 0.8rem 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.callout-content {
+  padding: 1.6rem 2.4rem;
+  background: var(--callout-background);
+  color: var(--callout-text);
+}
+
+/* One sentence per paragraph reads as lines, so keep the gaps small. */
+.callout-content > p {
+  margin: 0.6rem 0;
+}
+
+.callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Blocks inside a callout, such as the commands and results an ELEVATED box
+   wraps, are spaced from each other but not from the box's edges. */
+.content .callout-content > .callout,
+.callout-content > .os-shell-container,
+.content .callout-content > .expected-container,
+.callout-content > pre {
+  margin: 1.6rem 0;
+}
+
+.content .callout-content > .callout:first-child,
+.callout-content > .os-shell-container:first-child,
+.content .callout-content > .expected-container:first-child,
+.callout-content > pre:first-child {
+  margin-top: 0;
+}
+
+.content .callout-content > .callout:last-child,
+.callout-content > .os-shell-container:last-child,
+.content .callout-content > .expected-container:last-child,
+.callout-content > pre:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 60rem) {
+  .callout-content {
+    padding: 1.2rem;
+  }
+}

@@ -1,0 +1,371 @@
+/*
+ * Edit blocks, the file tree and the sidebar for mdbook-course-branch.
+ *
+ * To change a colour or a size for one book, override these properties in the
+ * book's own stylesheet.
+ */
+
+:root {
+  /* Green and red are for the code. Only a block with no code may use them. */
+  --course-create: #a66031;
+  --course-insert: #3373ab;
+  --course-replace: #7b5ea4;
+  --course-rename: #7d6b00;
+  --course-delete: #914a74;
+  --course-delete-file: #a40e26;
+  --course-crate: #264653;
+  --course-one-file: #5f6f75;
+  --course-files: var(--course-crate);
+
+  --course-tag-new: var(--course-create);
+  --course-tag-changed: #5e5e5e;
+  --course-tag-renamed: var(--course-rename);
+  --course-tag-deleted: var(--course-delete-file);
+
+  --course-header-text: #ffffff;
+  --course-crate-text: var(--course-header-text);
+  /* How much of a header's colour is mixed into the body under it. */
+  --course-body-tint: 10%;
+  --course-old: #d64545;
+  --course-new: #2e9e5b;
+  --course-old-background: color-mix(in srgb, var(--course-old) 15%, var(--bg));
+  --course-new-background: color-mix(in srgb, var(--course-new) 15%, var(--bg));
+  --course-radius: 1.2rem;
+  --course-files-width: 300px;
+}
+
+/* -------------------------------------------------------------- Edit blocks */
+
+.course-group,
+.course-step,
+.course-panel {
+  border: 1px solid var(--course-accent);
+  border-radius: var(--course-radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.course-step {
+  margin: 2.4rem 0;
+}
+
+.course-group,
+.course-step {
+  scroll-margin-top: calc(var(--menu-bar-height) + 1rem);
+}
+
+.course-create { --course-accent: var(--course-create); }
+.course-replace { --course-accent: var(--course-replace); }
+.course-insert { --course-accent: var(--course-insert); }
+.course-delete { --course-accent: var(--course-delete); }
+.course-delete-file { --course-accent: var(--course-delete-file); }
+.course-rename { --course-accent: var(--course-rename); }
+.course-panel { --course-accent: var(--course-files); }
+
+/* A strong header, over a body in a muted form of its colour. */
+.course-group,
+.course-step {
+  background: color-mix(in srgb, var(--course-accent) var(--course-body-tint), var(--bg));
+}
+
+.course-crate > .course-head,
+.course-panel > .course-head {
+  color: var(--course-crate-text);
+}
+
+/* A crate, holding its files, holding their edits. The blocks sit close to the
+   sides, so that the code keeps nearly the whole width. */
+.course-crate {
+  --course-accent: var(--course-crate);
+  margin: 3.2rem 0;
+}
+
+.course-one-file {
+  --course-accent: var(--course-one-file);
+  margin: 0 0 1.6rem;
+}
+
+.course-group > .course-body { padding: 1rem; }
+.course-group .course-step { margin: 0 0 1.2rem; }
+
+.course-group > .course-body > :last-child { margin-bottom: 0; }
+
+.course-one-file > .course-head > .course-tag {
+  border: 1px solid currentcolor;
+}
+
+/* A file with no code to show is one slim line. */
+.course-slim { margin-bottom: 0.6rem; }
+
+.course-slim > .course-head {
+  min-height: 0;
+  padding: 0.3rem 1.4rem;
+  background: none;
+  color: var(--fg);
+}
+
+.course-slim .course-title { font-weight: 400; }
+.course-slim .course-tag { color: inherit; }
+
+.course-whole { margin: 0; }
+.course-head > .course-tag + .course-copy { margin-inline-start: 0; }
+
+.course-body > .course-note { margin: 0.2rem 0.6rem 1.2rem; }
+
+.course-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  min-height: 4rem;
+  padding: 0.5rem 1.4rem;
+  background: var(--course-accent);
+  color: var(--course-header-text);
+  font-size: 1.5rem;
+}
+
+.course-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 600;
+}
+
+.course-path {
+  margin-inline-start: auto;
+  font-family: var(--mono-font);
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+/* The icons are masks, so they take the header's text colour. */
+.course-title::before {
+  content: "";
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  background: currentcolor;
+  mask: var(--course-icon) center / contain no-repeat;
+}
+
+.course-create { --course-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M4 1.5h5l3.5 3.5v9.5H4zM9 1.5V5h3.5M8.25 7.5v4.5M6 9.75h4.5'/%3E%3C/svg%3E"); }
+.course-replace { --course-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3'/%3E%3C/svg%3E"); }
+.course-insert { --course-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2 2.5h12M2 13.5h12M8 5v6M5 8h6'/%3E%3C/svg%3E"); }
+.course-delete,
+.course-delete-file { --course-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2 4h12M6 4V2h4v2M3.5 4l.75 10h7.5L12.5 4M6.75 7v4.5M9.25 7v4.5'/%3E%3C/svg%3E"); }
+.course-rename { --course-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2.5 13.5l.75-3.25L10.5 3 13 5.5l-7.25 7.25zM9 4.5L11.5 7'/%3E%3C/svg%3E"); }
+.course-crate { --course-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M8 1.5l6 3v7l-6 3-6-3v-7zM2 4.5l6 3 6-3M8 7.5v7'/%3E%3C/svg%3E"); }
+.course-one-file { --course-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M4 1.5h5l3.5 3.5v9.5H4zM9 1.5V5h3.5'/%3E%3C/svg%3E"); }
+.course-panel { --course-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M1.5 3h4.5l1.5 2h7v8.5h-13z'/%3E%3C/svg%3E"); }
+
+.course-chevron {
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-inline-start: -0.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.course-chevron::before {
+  content: "";
+  display: block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: auto;
+  border: solid currentcolor;
+  border-width: 0 0.2rem 0.2rem 0;
+  transform: translateY(-0.2rem) rotate(45deg);
+}
+
+.course-chevron[aria-expanded="false"]::before {
+  transform: translateX(-0.2rem) rotate(-45deg);
+}
+
+.course-chevron:hover { background: rgb(255 255 255 / 20%); }
+.course-chevron:focus-visible { outline: 2px solid currentcolor; }
+
+.course-body { padding: 1.4rem 1.6rem; }
+.course-body[hidden] { display: none; }
+
+.course-body .course-do {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 0.8rem;
+}
+
+.course-number {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--course-accent);
+  color: var(--course-header-text);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  text-align: center;
+}
+
+.course-file {
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.course-code { margin: 0 0 1.6rem; }
+.course-code pre { margin: 0; }
+
+.course-code pre > code.hljs {
+  border-inline-start: 4px solid var(--course-side, var(--table-border-color));
+  border-radius: 0.6rem;
+  padding: 1rem 1.4rem;
+}
+
+.course-old { --course-side: var(--course-old); }
+.course-new { --course-side: var(--course-new); }
+
+.course-old pre > code.hljs { background: var(--course-old-background); }
+.course-new pre > code.hljs { background: var(--course-new-background); }
+
+/* mdBook's own copy button would copy the code of lines left alone too. */
+.course-code .buttons { display: none; }
+
+.course-copy {
+  flex: none;
+  margin-inline-start: auto;
+  padding: 0.3rem 1.2rem;
+  border: 1px solid var(--course-accent);
+  border-radius: 0.6rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.course-copy:hover {
+  background: var(--course-accent);
+  color: var(--course-header-text);
+}
+
+.course-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+}
+
+.course-done input {
+  width: 1.8rem;
+  height: 1.8rem;
+  margin: 0;
+  accent-color: var(--course-accent);
+}
+
+/* ------------------------------------------------------------ The file tree */
+
+.course-files { margin: 2.4rem 0; }
+
+.course-panel .course-body { padding: 0.8rem 0; }
+
+.course-files ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.35rem;
+}
+
+.course-files li > ul { padding-inline-start: 1.4rem; }
+.course-files li { margin: 0; }
+
+.course-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.3rem 1.2rem;
+  border-inline-start: 3px solid transparent;
+  font-family: var(--mono-font);
+}
+
+.course-entry > span:first-child { overflow-wrap: anywhere; }
+
+.course-tag {
+  margin-inline-start: auto;
+  padding: 0.1rem 0.7rem;
+  border-radius: 0.6rem;
+  color: var(--course-header-text);
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.15rem;
+}
+
+.course-tag-new { background: var(--course-tag-new); }
+.course-tag-changed { background: var(--course-tag-changed); }
+.course-tag-renamed { background: var(--course-tag-renamed); }
+.course-tag-deleted { background: var(--course-tag-deleted); }
+.course-crate-name { font-weight: 600; }
+
+.course-files a {
+  color: var(--fg);
+}
+
+.course-files a:hover { background: var(--theme-hover); }
+
+.course-files a[aria-current] {
+  border-inline-start-color: var(--links);
+  background: var(--theme-hover);
+  font-weight: 600;
+}
+
+/*
+ * With enough room, the tree moves to the right margin. mdBook sets
+ * overflow-y on .content, which would stop the panel sticking.
+ */
+.content:has(.course-files) {
+  container-type: inline-size;
+  overflow: visible;
+}
+
+@container (min-width: 900px) {
+  main:has(> .course-files) {
+    position: relative;
+    padding-inline-end: calc(var(--course-files-width) + 3rem);
+  }
+
+  .course-files {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: var(--course-files-width);
+    margin: 0;
+  }
+
+  .course-panel {
+    position: sticky;
+    top: calc(var(--menu-bar-height) + 1rem);
+    max-height: calc(100vh - var(--menu-bar-height) - 2rem);
+    overflow-y: auto;
+  }
+}
+
+/* -------------------------------------------------- Sections in the sidebar */
+
+.course-section {
+  color: var(--sidebar-fg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.course-section:hover { color: var(--sidebar-active); }
+.course-section:focus-visible { outline: 2px solid currentcolor; }
+
+/* ------------------------------------------------------------------ Arrows */
+
+/* mdBook's wide arrows would cover the blocks, so use the small ones. */
+.page-wrapper:has(.course-group) .nav-wide-wrapper { display: none; }
+.page-wrapper:has(.course-group) .nav-wrapper { display: block; }

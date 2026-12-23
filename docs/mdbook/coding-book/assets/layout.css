@@ -1,0 +1,21 @@
+/*
+ * Layout for mdBook, from the mdbook-base skill: a wider text column, a wider
+ * sidebar and more space around the content.
+ *
+ * To change them for one book, override these properties in the book's own
+ * stylesheet rather than editing this file, so a later update of the skill's
+ * files does not lose the change.
+ */
+
+:root {
+  --content-max-width: 115rem;
+  --sidebar-target-width: 500px;
+  --page-padding: 3rem;
+}
+
+/* Less padding on a narrow screen, where the space is needed for content. */
+@media (max-width: 60rem) {
+  :root {
+    --page-padding: 1.6rem;
+  }
+}
