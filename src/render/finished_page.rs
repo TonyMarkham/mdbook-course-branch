@@ -10,37 +10,34 @@ use crate::{
 /// of those the lecture changed.
 pub(crate) fn finished_page(title: &str, groups: &[Group<FinishedFile>]) -> String {
     let mut crates = String::new();
-    let mut entries = String::new();
-    let mut count = 0;
+    let mut tree = Tree::default();
+    let mut on_page = Vec::new();
 
     for (group, number) in groups.iter().zip(1..) {
-        let first = count + 1;
         let mut files = String::new();
-        let mut tree = Tree::default();
-        for (index, file) in group.files.iter().enumerate() {
-            count += 1;
-            files.push_str(&file_html(group, file, count));
-            tree.add(group.short(&file.path), index);
+        for file in &group.files {
+            // The blocks are grouped by crate. The tree shows the real folders.
+            tree.add(&file.path, on_page.len());
+            on_page.push(file);
+            files.push_str(&file_html(group, file, on_page.len()));
         }
 
         crates.push_str(&crate_html(group, number, &files));
-        entries.push_str(&format!(
-            "<li><div class=\"course-entry course-crate-name\"><span>{}</span></div>\n{}</li>\n",
-            escape_html(group.crate_name.as_deref().unwrap_or("Project root")),
-            tree_html(&tree, group, first)
-        ));
     }
 
+    let entries = tree_html(&tree, &on_page);
     format!(
         "# {title}\n\n\
          <nav class=\"course-files\" aria-label=\"Project files\">\n\
          <div class=\"course-panel\">\n\
          <div class=\"course-head\"><span class=\"course-title\">Project files</span></div>\n\
-         <div class=\"course-body\">\n<ul>\n{entries}</ul>\n</div>\n</div>\n</nav>\n\n{crates}"
+         <div class=\"course-body\">\n<ul>\n\
+         <li><div class=\"course-entry course-crate-name\"><span>Project root</span></div>\n\
+         {entries}</li>\n</ul>\n</div>\n</div>\n</nav>\n\n{crates}"
     )
 }
 
-fn tree_html(tree: &Tree, group: &Group<FinishedFile>, first: usize) -> String {
+fn tree_html(tree: &Tree, files: &[&FinishedFile]) -> String {
     let entries: String = tree
         .entries()
         .map(|(name, entry)| {
@@ -48,10 +45,10 @@ fn tree_html(tree: &Tree, group: &Group<FinishedFile>, first: usize) -> String {
             match entry {
                 Entry::Folder(folder) => format!(
                     "<li><div class=\"course-entry\"><span>{name}</span></div>\n{}</li>\n",
-                    tree_html(folder, group, first)
+                    tree_html(folder, files)
                 ),
                 Entry::File(index) => {
-                    let state = &group.files[*index].state;
+                    let state = &files[*index].state;
                     // A label on every unchanged file would hide the others.
                     let label = if state.text().is_some() {
                         tag(state.name())
@@ -61,7 +58,7 @@ fn tree_html(tree: &Tree, group: &Group<FinishedFile>, first: usize) -> String {
                     format!(
                         "<li><a class=\"course-entry\" href=\"#file-{}\">\
                          <span>{name}</span>{label}</a></li>\n",
-                        first + index
+                        index + 1
                     )
                 }
             }

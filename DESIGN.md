@@ -127,7 +127,8 @@ student to check their work against, or to catch up from. It has no edits.
 A deleted file isn't there, as it is no longer in the project. The code is on a plain background: green
 means code to paste in as part of an edit.
 
-**The whole project,** as a tree in the right margin that stays there while the page scrolls. New, changed
+**The whole project,** as a tree in the right margin that stays there while the page scrolls. It shows the
+project's real folders, not the crates, so each crate is in its workspace's folder. New, changed
 and renamed files are tagged. The file being read is highlighted, and clicking one goes to it. Where there
 is no room for a margin, the tree is at the top of the page.
 
@@ -153,8 +154,8 @@ Nothing is written until both pages are ready. The command stops when:
 
 `course-branch.toml` also names files a student doesn't type. Those in `exclude`
 are on no page. Those in `generated` are only on the "Finished code" page, with no code. A name with no `/`
-means that file in any folder, and a name ending in `/` means everything in that folder. The book itself is
-always left out:
+means that file in any folder, and a name ending in `/` means everything in that folder. A name that starts
+with `./` means only the file at the project's root. The book itself is always left out:
 
 ```toml
 exclude = [".claude/"]

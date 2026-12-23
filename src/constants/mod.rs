@@ -27,6 +27,9 @@ pub(crate) const BRANCH_KEY: &str = "branch";
 pub(crate) const CHANGES_DOC_KEY: &str = "changes_doc";
 pub(crate) const FINISHED_DOC_KEY: &str = "finished_doc";
 pub(crate) const FINISHED_TITLE_KEY: &str = "finished_title";
+/// The start of a path in `exclude` or `generated` that is from the project's
+/// root only.
+pub(crate) const ROOT_PREFIX: &str = "./";
 /// What a page's file and folders can't have in their names: Windows refuses
 /// all but the last two, which mean something else in a web address.
 pub(crate) const NOT_IN_FILE_NAMES: &str = "<>:\"/\\|?*#%";

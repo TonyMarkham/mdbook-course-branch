@@ -14,8 +14,8 @@ root = "course"
 base = "{root}/00-blank"
 
 # Files on no page. A name with no "/" means that file in any folder, and a name
-# ending in "/" means everything in that folder. The book and
-# .mdbook-course-branch/ are always left out.
+# ending in "/" means everything in that folder. Start a name with "./" for only
+# the file at the root. The book and .mdbook-course-branch/ are always left out.
 exclude = [
     ".claude/",
     "docs/",

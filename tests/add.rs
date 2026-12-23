@@ -84,6 +84,24 @@ fn file_block<'a>(page: &'a str, path: &str) -> &'a str {
         .unwrap()
 }
 
+/// The names in the "Finished code" page's tree, indented by their depth.
+fn tree_lines(page: &str) -> Vec<String> {
+    let tree = page.split("<nav ").nth(1).unwrap();
+    let tree = tree.split("</nav>").next().unwrap();
+    let mut depth: usize = 0;
+    let mut lines = Vec::new();
+    for line in tree.lines() {
+        depth += line.matches("<ul>").count();
+        if line.contains("course-entry") {
+            let name = line.split("<span>").nth(1).unwrap();
+            let name = name.split("</span>").next().unwrap();
+            lines.push(format!("{}{name}", "  ".repeat(depth - 1)));
+        }
+        depth -= line.matches("</ul>").count();
+    }
+    lines
+}
+
 #[test]
 fn given_a_checked_out_lecture_when_added_then_only_its_pages_are_written() {
     // given
@@ -224,6 +242,65 @@ fn given_a_lecture_when_added_then_a_page_of_whole_files_follows_it() {
         assert!(!finished.contains(unwanted), "{unwanted} is in {finished}");
     }
     assert!(!page(&course, "two.md").contains("Cargo.lock"));
+}
+
+#[test]
+fn given_two_workspaces_when_added_then_the_tree_shows_every_file_in_its_own_folder() {
+    // given
+    let course = course(
+        &[("a.txt", "1\n")],
+        &[
+            ("a.txt", "1\n"),
+            ("one/Cargo.toml", "[workspace]\n"),
+            (
+                "one/crates/first/Cargo.toml",
+                "[package]\nname = \"first\"\n",
+            ),
+            ("one/crates/first/src/lib.rs", "\n"),
+            ("two/Cargo.toml", "[workspace]\n"),
+            (
+                "two/crates/second/Cargo.toml",
+                "[package]\nname = \"second\"\n",
+            ),
+        ],
+    );
+
+    // when
+    add(&course.path().join("book"), None).unwrap();
+
+    // then
+    let finished = page(&course, "two-finished-code.md");
+    assert_eq!(
+        tree_lines(&finished),
+        [
+            "Project root",
+            "  a.txt",
+            "  one",
+            "    Cargo.toml",
+            "    crates",
+            "      first",
+            "        Cargo.toml",
+            "        src",
+            "          lib.rs",
+            "  two",
+            "    Cargo.toml",
+            "    crates",
+            "      second",
+            "        Cargo.toml",
+        ]
+    );
+    // The page has the crates after the files outside them, so the tree is not
+    // in the page's order. Every link must still go to its own file's block.
+    for (name, path) in [
+        ("lib.rs", "src/lib.rs"),
+        ("a.txt", "a.txt"),
+        ("Cargo.toml", "two/Cargo.toml"),
+    ] {
+        let block = file_block(&finished, path);
+        let id = block.split("id=\"").nth(1).unwrap().split('"').next();
+        let link = format!("href=\"#{}\"><span>{name}</span>", id.unwrap());
+        assert!(finished.contains(&link), "{link} is not in {finished}");
+    }
 }
 
 #[test]

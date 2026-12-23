@@ -9,7 +9,7 @@ pub(crate) struct Tree {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Entry {
     Folder(Tree),
-    /// The file's index in its group.
+    /// The file's index on the page, counted from 0 through every group.
     File(usize),
 }
 

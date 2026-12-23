@@ -1,6 +1,8 @@
 use crate::{
-    MdbookCourseBranchError, MdbookCourseBranchResult, constants::SETTINGS_FILE,
-    listed_lecture::ListedLecture, section::Section,
+    MdbookCourseBranchError, MdbookCourseBranchResult,
+    constants::{ROOT_PREFIX, SETTINGS_FILE},
+    listed_lecture::ListedLecture,
+    section::Section,
 };
 
 use serde::Deserialize;
@@ -8,7 +10,8 @@ use std::collections::BTreeSet;
 
 /// The course's layout, and the files a student doesn't type, from
 /// `course-branch.toml`. A file is named by its path, by a folder ending in `/`,
-/// or by a name with no `/`, which means that file in any folder.
+/// or by a name with no `/`, which means that file in any folder. After `./`, it
+/// is only the one at the project's root.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub(crate) struct Settings {
@@ -92,8 +95,11 @@ impl Settings {
 fn names(entries: &[String], path: &str) -> bool {
     let name = path.rsplit('/').next();
     entries.iter().any(|entry| {
+        let (entry, in_any_folder) = entry
+            .strip_prefix(ROOT_PREFIX)
+            .map_or((entry.as_str(), true), |rest| (rest, false));
         entry == path
-            || Some(entry.as_str()) == name
-            || (entry.ends_with('/') && path.starts_with(entry.as_str()))
+            || (in_any_folder && Some(entry) == name)
+            || (entry.ends_with('/') && path.starts_with(entry))
     })
 }

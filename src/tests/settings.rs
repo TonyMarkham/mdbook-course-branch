@@ -57,6 +57,26 @@ fn given_a_list_when_parsed_then_it_names_files_and_folders() {
 }
 
 #[test]
+fn given_a_name_from_the_root_when_parsed_then_other_folders_keep_theirs() {
+    // given
+    let names = "[\"./Justfile\", \"./docs/\", \"./a/b.txt\"]";
+    let text = format!("exclude = {names}\ngenerated = {names}\n");
+
+    // when
+    let settings = Settings::parse(&text).unwrap();
+
+    // then
+    for path in ["Justfile", "docs/a.md", "a/b.txt"] {
+        assert!(settings.is_excluded(path), "{path}");
+        assert!(settings.is_generated(path), "{path}");
+    }
+    for path in ["impl/rsf/Justfile", "impl/docs/a.md", "c/a/b.txt"] {
+        assert!(!settings.is_excluded(path), "{path}");
+        assert!(!settings.is_generated(path), "{path}");
+    }
+}
+
+#[test]
 fn given_a_bad_setting_when_parsed_then_it_is_refused() {
     // given
     let twice = LAYOUT.replace("third", "first");
