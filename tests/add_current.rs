@@ -20,7 +20,7 @@ fn course() -> TempDir {
     save(path, "a.txt", "1\n");
     git(path, &["add", "-A"]);
     git(path, &["commit", "-qm", "blank"]);
-    git(path, &["checkout", "-q", "-b", "course/S01-L01"]);
+    git(path, &["checkout", "-q", "-b", "course/S01/L01"]);
     save(path, "a.txt", "2\n");
     stub(path).unwrap();
     init(path, None).unwrap();
@@ -79,7 +79,7 @@ fn given_the_stubs_settings_when_added_then_the_lecture_is_compared_with_base() 
     let report = add_current(&course.path().join("docs"), None).unwrap();
 
     // then
-    assert!(report.contains("from course/00-blank to course/S01-L01"));
+    assert!(report.contains("from course/00-blank to course/S01/L01"));
     let changes = read(course.path(), &format!("{FOLDER}/changes.md"));
     assert!(
         changes.contains("# S01 - L01 - Getting Started\n"),

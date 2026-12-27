@@ -11,8 +11,8 @@ exclude = [\"{root}.txt\"]
 n = \"01\"
 section_title = \"S{n} - Start\"
 lecture = [
-    { m = \"01\", lecture_title = \"L{m}\", branch = \"{root}/S{n}-L{m}\", changes_doc = \"c.md\", finished_doc = \"f.md\", finished_title = \"Code\" },
-    { m = \"02\", lecture_title = \"L{m}\", branch = \"{root}/S{n}-L{m}\", changes_doc = \"c.md\", finished_doc = \"f.md\", finished_title = \"Code\" },
+    { m = \"01\", lecture_title = \"L{m}\", branch = \"{root}/S{n}/L{m}\", changes_doc = \"c.md\", finished_doc = \"f.md\", finished_title = \"Code\" },
+    { m = \"02\", lecture_title = \"L{m}\", branch = \"{root}/S{n}/L{m}\", changes_doc = \"c.md\", finished_doc = \"f.md\", finished_title = \"Code\" },
 ]
 
 [[section]]
@@ -30,7 +30,7 @@ fn given_the_stub_when_read_then_every_name_is_filled_in() {
     let course = read(STUB).unwrap();
 
     // then
-    let (previous, lecture) = course.find("course/S01-L01").unwrap();
+    let (previous, lecture) = course.find("course/S01/L01").unwrap();
     assert_eq!(previous, "course/00-blank");
     assert_eq!(lecture.title(), "S01 - L01 - Getting Started");
     assert_eq!(lecture.finished_title(), "Code");
@@ -50,9 +50,9 @@ fn given_a_course_when_a_branch_is_found_then_so_is_the_one_before() {
     let course = read(COURSE).unwrap();
 
     for (branch, before) in [
-        ("course/S01-L01", "course/00"),
-        ("course/S01-L02", "course/S01-L01"),
-        ("last", "course/S01-L02"),
+        ("course/S01/L01", "course/00"),
+        ("course/S01/L02", "course/S01/L01"),
+        ("last", "course/S01/L02"),
     ] {
         // when
         let (previous, lecture) = course.find(branch).unwrap();
@@ -84,7 +84,7 @@ fn given_bad_settings_when_read_then_they_are_refused() {
         ),
         ("\"More\"", "\"Why?\"", "can't be the name"),
         ("\"Last\"", "\"a/b\"", "can't be the name"),
-        ("branch = \"last\"", "branch = \"course/S01-L01\"", "twice"),
+        ("branch = \"last\"", "branch = \"course/S01/L01\"", "twice"),
         ("L{m}\", branch", "Same\", branch", "two lectures called"),
         (
             "\"last\", changes_doc = \"c.md\"",
