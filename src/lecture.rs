@@ -29,11 +29,14 @@ pub(crate) struct Lecture {
 }
 
 impl Lecture {
+    /// With `full`, `finished` is the text of every file, whatever the lecture
+    /// did to it.
     pub(crate) fn read(
         git: &Git,
         from: Oid,
         to: Oid,
         settings: &Settings,
+        full: bool,
     ) -> MdbookCourseBranchResult<Self> {
         // The files the student has so far, which grows as the page goes on.
         let mut files = git.paths(from)?;
@@ -42,7 +45,12 @@ impl Lecture {
         let new_crates = crates(git, to, &new_files)?;
 
         let raws = git.changes(from, to)?;
-        let finished = finished(git, to, &new_files, &new_crates, &raws, settings)?;
+        let finished = if full {
+            whole_source(git, to, &new_files, settings)?
+        } else {
+            finished(git, to, &new_files, &raws, settings)?
+        };
+        let finished = by_crate(finished, &new_crates);
 
         let mut raw_groups: BTreeMap<CrateKey, Vec<RawChange>> = BTreeMap::new();
         for raw in raws {
@@ -81,13 +89,12 @@ fn finished(
     git: &Git,
     to: Oid,
     files: &BTreeSet<String>,
-    crates: &BTreeMap<String, String>,
     raws: &[RawChange],
     settings: &Settings,
-) -> MdbookCourseBranchResult<Vec<Group<FinishedFile>>> {
+) -> MdbookCourseBranchResult<Vec<FinishedFile>> {
     let raws: BTreeMap<&str, &RawChange> = raws.iter().map(|raw| (raw.path(), raw)).collect();
 
-    let mut groups: BTreeMap<CrateKey, Vec<FinishedFile>> = BTreeMap::new();
+    let mut finished = Vec::with_capacity(files.len());
     for path in files.iter().filter(|path| !settings.is_excluded(path)) {
         let state = match raws.get(path.as_str()) {
             None | Some(RawChange::Deleted { .. }) => FinishedState::Unchanged,
@@ -102,28 +109,66 @@ fn finished(
                 text: read_text(git, to, path)?,
             },
         };
-        groups
-            .entry(crate_of(path, crates))
-            .or_default()
-            .push(FinishedFile {
-                path: path.clone(),
-                state,
-            });
+        finished.push(FinishedFile {
+            path: path.clone(),
+            state,
+        });
     }
 
-    Ok(groups
+    Ok(finished)
+}
+
+/// Every file in the project that is text.
+fn whole_source(
+    git: &Git,
+    to: Oid,
+    files: &BTreeSet<String>,
+    settings: &Settings,
+) -> MdbookCourseBranchResult<Vec<FinishedFile>> {
+    let mut source = Vec::with_capacity(files.len());
+    for path in files.iter().filter(|path| !settings.is_excluded(path)) {
+        if let Some(text) = git.text(to, path)? {
+            source.push(FinishedFile {
+                path: path.clone(),
+                state: FinishedState::Full {
+                    text: unix_line_ends(&text),
+                },
+            });
+        }
+    }
+
+    Ok(source)
+}
+
+fn by_crate(
+    files: Vec<FinishedFile>,
+    crates: &BTreeMap<String, String>,
+) -> Vec<Group<FinishedFile>> {
+    let mut groups: BTreeMap<CrateKey, Vec<FinishedFile>> = BTreeMap::new();
+    for file in files {
+        groups
+            .entry(crate_of(&file.path, crates))
+            .or_default()
+            .push(file);
+    }
+
+    groups
         .into_iter()
         .map(|((folder, crate_name), files)| Group {
             folder,
             crate_name,
             files,
         })
-        .collect())
+        .collect()
 }
 
 /// A file's text with `\n` line ends, whatever git holds.
 fn read_text(git: &Git, files: Oid, path: &str) -> MdbookCourseBranchResult<String> {
-    Ok(read(git, files, path)?.replace("\r\n", "\n"))
+    Ok(unix_line_ends(&read(git, files, path)?))
+}
+
+fn unix_line_ends(text: &str) -> String {
+    text.replace("\r\n", "\n")
 }
 
 fn read_change(

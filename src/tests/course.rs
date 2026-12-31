@@ -66,6 +66,28 @@ fn given_a_course_when_a_branch_is_found_then_so_is_the_one_before() {
 }
 
 #[test]
+fn given_full_or_not_when_read_then_it_is_false_unless_it_says_true() {
+    for (setting, expected) in [
+        ("", false),
+        ("full = false, ", false),
+        ("full = true, ", true),
+    ] {
+        // given
+        let text = COURSE.replace(
+            "branch = \"last\", ",
+            &format!("branch = \"last\", {setting}"),
+        );
+
+        // when
+        let course = read(&text).unwrap();
+
+        // then
+        let (_, lecture) = course.find("last").unwrap();
+        assert_eq!(lecture.is_full(), expected, "{setting}");
+    }
+}
+
+#[test]
 fn given_bad_settings_when_read_then_they_are_refused() {
     for (old, new, reason) in [
         ("{root}/00", "{rot}/00", "nothing is called {rot}"),
@@ -90,6 +112,11 @@ fn given_bad_settings_when_read_then_they_are_refused() {
             "\"last\", changes_doc = \"c.md\"",
             "\"last\", changes_doc = \"F.md\"",
             "are both",
+        ),
+        (
+            "branch = \"last\"",
+            "branch = \"last\", full = \"true\"",
+            "full isn't true or false",
         ),
         ("docs/{root}", "../docs", "isn't a folder inside"),
     ] {

@@ -59,7 +59,7 @@ pub fn add(book: &Path, branch: Option<&str>) -> MdbookCourseBranchResult<String
         (git.branch_files(&branch)?, "its last commit")
     };
 
-    let lecture = Lecture::read(&git, from, to, &settings)?;
+    let lecture = Lecture::read(&git, from, to, &settings, false)?;
     let changes = format!(
         "{PAGE_NOTE}\n# {}\n\n{}",
         listed.title,

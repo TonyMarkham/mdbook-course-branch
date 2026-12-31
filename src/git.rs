@@ -200,6 +200,26 @@ impl Git {
             .map_err(|e| MdbookCourseBranchError::git(format!("{path} isn't text: {e}")))
     }
 
+    /// A file's text, or `None` if it isn't text: an image, say, or a submodule.
+    pub(crate) fn text(&self, files: Oid, path: &str) -> MdbookCourseBranchResult<Option<String>> {
+        let failed =
+            |e| MdbookCourseBranchError::git(format!("failed to read {path} in {files}: {e}"));
+        let entry = self
+            .repository
+            .find_tree(files)
+            .and_then(|tree| tree.get_path(Path::new(path)))
+            .map_err(failed)?;
+        if entry.kind() != Some(ObjectType::Blob) {
+            return Ok(None);
+        }
+        let blob = self.repository.find_blob(entry.id()).map_err(failed)?;
+
+        Ok(str::from_utf8(blob.content())
+            .ok()
+            .filter(|text| !text.contains('\0'))
+            .map(str::to_owned))
+    }
+
     pub(crate) fn changes(&self, from: Oid, to: Oid) -> MdbookCourseBranchResult<Vec<RawChange>> {
         let failed = |e| {
             MdbookCourseBranchError::git(format!(

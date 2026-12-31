@@ -52,7 +52,7 @@ pub fn add_current(folder: &Path, settings: Option<&Path>) -> MdbookCourseBranch
 
     let from = git.branch_files(previous)?;
     let to = git.files_now()?;
-    let lecture = Lecture::read(&git, from, to, &left_out)?;
+    let lecture = Lecture::read(&git, from, to, &left_out, listed.is_full())?;
     let changes = format!(
         "{PAGE_NOTE}\n# {}\n\n{}",
         listed.title(),

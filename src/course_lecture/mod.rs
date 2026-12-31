@@ -5,8 +5,8 @@ mod builder;
 use crate::{
     MdbookCourseBranchResult,
     constants::{
-        BRANCH_KEY, CHANGES_DOC_KEY, FINISHED_DOC_KEY, FINISHED_TITLE_KEY, LECTURE_TITLE_KEY,
-        SECTION_TITLE_KEY,
+        BRANCH_KEY, CHANGES_DOC_KEY, FINISHED_DOC_KEY, FINISHED_TITLE_KEY, FULL_KEY,
+        LECTURE_TITLE_KEY, SECTION_TITLE_KEY,
     },
     course_lecture::builder::Builder,
     names::Names,
@@ -19,6 +19,7 @@ pub(crate) struct CourseLecture {
     title: String,
     branch: String,
     changes_doc: String,
+    full: bool,
     finished_doc: String,
     finished_title: String,
 }
@@ -34,6 +35,7 @@ impl CourseLecture {
             .title(lecture.text(LECTURE_TITLE_KEY)?)
             .branch(lecture.text(BRANCH_KEY)?)
             .changes_doc(lecture.text(CHANGES_DOC_KEY)?)
+            .full(lecture.flag(FULL_KEY)?)
             .finished_doc(lecture.text(FINISHED_DOC_KEY)?)
             .finished_title(lecture.text(FINISHED_TITLE_KEY)?)
             .build()
@@ -49,6 +51,12 @@ impl CourseLecture {
 
     pub(crate) fn branch(&self) -> &str {
         &self.branch
+    }
+
+    /// Whether the page of finished code has the whole source, not only the code
+    /// of the files the lecture changed.
+    pub(crate) const fn is_full(&self) -> bool {
+        self.full
     }
 
     pub(crate) fn finished_title(&self) -> &str {

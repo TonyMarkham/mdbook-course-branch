@@ -40,6 +40,8 @@ mdbook-course-branch
 - **Its two pages go in a folder named after the section and the lecture:**
   `<section_title>/<lecture_title>/`, holding `changes_doc` and `finished_doc`. The titles are used as written, so
   one that can't be a folder's name is refused.
+- **`full` is `true` or `false`,** without quotes, and `false` if it isn't there. With `true`, the page of finished
+  code is the project's whole source, as described below.
 - **It is added to `SUMMARY.md`** in its place in the course, if it isn't there. No other line changes.
 - **A name in braces,** such as `{root}`, is filled in from the lecture's settings, then its section's, then those
   at the top. One that isn't there is refused.
@@ -124,12 +126,16 @@ student to check their work against, or to catch up from. It has no edits.
 | Not changed in the lecture | One line, tagged UNCHANGED, with no code |
 | Changed, but written by a tool | One line, tagged GENERATED, with no code |
 
+With `full = true` in `settings.toml`, the page has the whole source instead. Every file has its code and a copy
+button, whether or not the lecture changed it, and so do those in `generated`. No file is tagged, here or in the
+tree. A file that isn't text isn't there.
+
 A deleted file isn't there, as it is no longer in the project. The code is on a plain background: green
 means code to paste in as part of an edit.
 
 **The whole project,** as a tree in the right margin that stays there while the page scrolls. It shows the
 project's real folders, not the crates, so each crate is in its workspace's folder. New, changed
-and renamed files are tagged. The file being read is highlighted, and clicking one goes to it. Where there
+and renamed files are tagged, unless the page has the whole source. The file being read is highlighted, and clicking one goes to it. Where there
 is no room for a margin, the tree is at the top of the page.
 
 ## How the edits are made

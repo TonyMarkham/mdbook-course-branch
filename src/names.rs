@@ -32,6 +32,21 @@ impl<'a> Names<'a> {
             .map(Some)
     }
 
+    /// One of the innermost table's own settings that is `true` or `false`.
+    pub(crate) fn flag(&self, key: &str) -> MdbookCourseBranchResult<Option<bool>> {
+        self.tables
+            .first()
+            .and_then(|table| table.get(key))
+            .map(|value| {
+                value.as_bool().ok_or_else(|| {
+                    MdbookCourseBranchError::book(format!(
+                        "{key} isn't true or false, without quotes"
+                    ))
+                })
+            })
+            .transpose()
+    }
+
     /// A list of texts at the innermost table. One that isn't there is empty.
     pub(crate) fn list(&self, key: &str) -> MdbookCourseBranchResult<Vec<String>> {
         let Some(value) = self.tables.first().and_then(|table| table.get(key)) else {

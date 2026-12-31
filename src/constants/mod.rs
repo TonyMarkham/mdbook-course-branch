@@ -25,6 +25,7 @@ pub(crate) const LECTURE_KEY: &str = "lecture";
 pub(crate) const LECTURE_TITLE_KEY: &str = "lecture_title";
 pub(crate) const BRANCH_KEY: &str = "branch";
 pub(crate) const CHANGES_DOC_KEY: &str = "changes_doc";
+pub(crate) const FULL_KEY: &str = "full";
 pub(crate) const FINISHED_DOC_KEY: &str = "finished_doc";
 pub(crate) const FINISHED_TITLE_KEY: &str = "finished_title";
 /// The start of a path in `exclude` or `generated` that is from the project's

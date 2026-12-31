@@ -6,8 +6,8 @@ use crate::{
     utils::{escape_html, fence, split_lines},
 };
 
-/// The page that ends a lecture: every file in the project, with the whole text
-/// of those the lecture changed.
+/// The page that ends a lecture: the project's files, with the whole text of
+/// those that have it.
 pub(crate) fn finished_page(title: &str, groups: &[Group<FinishedFile>]) -> String {
     let mut crates = String::new();
     let mut tree = Tree::default();
@@ -50,11 +50,10 @@ fn tree_html(tree: &Tree, files: &[&FinishedFile]) -> String {
                 Entry::File(index) => {
                     let state = &files[*index].state;
                     // A label on every unchanged file would hide the others.
-                    let label = if state.text().is_some() {
-                        tag(state.name())
-                    } else {
-                        String::new()
-                    };
+                    let label = state
+                        .name()
+                        .filter(|_| state.text().is_some())
+                        .map_or_else(String::new, tag);
                     format!(
                         "<li><a class=\"course-entry\" href=\"#file-{}\">\
                          <span>{name}</span>{label}</a></li>\n",
@@ -94,6 +93,6 @@ fn file_html(group: &Group<FinishedFile>, file: &FinishedFile, number: usize) ->
          <header class=\"course-head\"><span class=\"course-title\">\
          <span class=\"course-file\">{}</span></span>{}</header>\n{body}</section>\n",
         escape_html(group.short(&file.path)),
-        tag(file.state.name())
+        file.state.name().map_or_else(String::new, tag)
     )
 }

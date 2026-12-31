@@ -15,6 +15,7 @@ pub(crate) struct Builder {
     title: Option<String>,
     branch: Option<String>,
     changes_doc: Option<String>,
+    full: Option<bool>,
     finished_doc: Option<String>,
     finished_title: Option<String>,
 }
@@ -37,6 +38,12 @@ impl Builder {
 
     pub(crate) fn changes_doc(mut self, name: Option<String>) -> Self {
         self.changes_doc = name;
+        self
+    }
+
+    /// Without this, or with `None`, it is `false`.
+    pub(crate) const fn full(mut self, full: Option<bool>) -> Self {
+        self.full = full;
         self
     }
 
@@ -63,6 +70,7 @@ impl Builder {
             title,
             branch,
             changes_doc,
+            full: self.full.unwrap_or_default(),
             finished_doc,
             finished_title,
         })

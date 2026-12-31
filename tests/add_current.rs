@@ -100,6 +100,46 @@ fn given_the_stubs_settings_when_added_then_the_lecture_is_compared_with_base() 
 }
 
 #[test]
+fn given_full_when_added_then_the_code_page_is_every_text_file_with_no_tags() {
+    // given
+    let course = course();
+    let path = course.path();
+    let settings = ".mdbook-course-branch/settings.toml";
+    let text = read(path, settings)
+        .replace("full = false", "full = true")
+        .replace("exclude = [", "generated = [\"made.txt\"]\nexclude = [");
+    git(path, &["checkout", "-q", "course/00-blank"]);
+    save(path, "a.txt", "1\n");
+    save(path, "same.txt", "not changed\n");
+    save(path, "made.txt", "old\n");
+    fs::write(path.join("image.png"), [0x89, 0, 0xff]).unwrap();
+    git(path, &["add", "a.txt", "same.txt", "made.txt", "image.png"]);
+    git(path, &["commit", "-qm", "more"]);
+    git(path, &["checkout", "-q", "-B", "course/S01/L01"]);
+    save(path, "a.txt", "2\n");
+    save(path, "made.txt", "by a tool\n");
+    save(path, settings, &text);
+
+    // when
+    add_current(path, None).unwrap();
+
+    // then
+    let code = read(path, &format!("{FOLDER}/code.md"));
+    for wanted in ["2", "not changed", "by a tool"] {
+        assert!(
+            code.contains(&format!("data-code=\"{wanted}&#10;\"")),
+            "{wanted}: {code}"
+        );
+    }
+    for unwanted in ["course-tag", "course-slim", "image.png", "settings.toml"] {
+        assert!(!code.contains(unwanted), "{unwanted}: {code}");
+    }
+    let changes = read(path, &format!("{FOLDER}/changes.md"));
+    assert!(changes.contains("a.txt"), "{changes}");
+    assert!(!changes.contains("same.txt"), "{changes}");
+}
+
+#[test]
 fn given_a_lecture_in_the_book_when_added_again_then_only_its_pages_change() {
     // given
     let course = course();
