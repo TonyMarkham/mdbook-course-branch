@@ -73,6 +73,23 @@ fn given_code_that_appears_twice_when_planned_then_more_lines_are_taken_in() {
 }
 
 #[test]
+fn given_a_file_of_blank_lines_when_planned_then_all_of_it_is_replaced_at_once() {
+    // given
+    let (before, after) = ("\n", "//! Docs.\n\nmod a;\n");
+
+    // when
+    let edits = plan(before, after, vec![hunk(0..0, 0..1), hunk(1..1, 2..3)]).unwrap();
+
+    // then
+    assert_eq!(
+        edits,
+        [Edit::ReplaceAll {
+            new: owned(&["//! Docs.", "", "mod a;"]),
+        }]
+    );
+}
+
+#[test]
 fn given_hunks_that_miss_a_change_when_planned_then_it_is_refused() {
     // given
     let (before, after) = ("one\ntwo\n", "ONE\nTWO\n");

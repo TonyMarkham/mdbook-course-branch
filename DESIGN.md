@@ -103,6 +103,7 @@ The pages explain what to change, not why. That is for the course notes.
 | Only new lines | Insert code, between the lines above and below | Blue |
 | Only removed lines | Delete code | Plum |
 | Lines removed and added together | Find and replace | Purple |
+| Code added to a file of blank lines | Replace everything | Purple |
 | A deleted file | Delete file | Red |
 | A file with a new path | Rename or move file, then its edits | Mustard |
 
@@ -146,6 +147,7 @@ is no room for a margin, the tree is at the top of the page.
   it are taken in until there is only one match.
 - **Changes close together are one edit,** when two unchanged lines or fewer are between them. Two
   insertions stay apart.
+- **A file of blank lines is replaced whole,** in one edit, as it has no code to find.
 - **Every edit is tried.** Each is applied to the real file as it is made. If the result isn't the
   lecture's file, nothing is written.
 

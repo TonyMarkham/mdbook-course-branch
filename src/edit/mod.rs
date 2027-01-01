@@ -30,6 +30,10 @@ pub(crate) enum Edit {
         line: usize,
         find: Vec<String>,
     },
+    /// For a file of blank lines, which has no code to find.
+    ReplaceAll {
+        new: Vec<String>,
+    },
 }
 
 impl Edit {
@@ -101,6 +105,7 @@ impl Edit {
             ),
             Self::Replace { find, new, .. } => (find.clone(), new.clone()),
             Self::Delete { find, .. } => (find.clone(), Vec::new()),
+            Self::ReplaceAll { new } => (lines.to_vec(), new.clone()),
         };
         let at = position(lines, &find).ok_or_else(|| {
             MdbookCourseBranchError::edit(format!("can't find this code:\n{}", find.join("\n")))
@@ -121,6 +126,7 @@ impl Edit {
             Self::Insert { line, .. } | Self::Replace { line, .. } | Self::Delete { line, .. } => {
                 *line
             }
+            Self::ReplaceAll { .. } => 1,
         }
     }
 }

@@ -1,5 +1,8 @@
 use crate::{
-    MdbookCourseBranchError, MdbookCourseBranchResult, edit::Edit, hunk::Hunk, utils::split_lines,
+    MdbookCourseBranchError, MdbookCourseBranchResult,
+    edit::Edit,
+    hunk::Hunk,
+    utils::{is_blank, split_lines},
 };
 
 /// The edits that turn one text into the other, from the bottom up. An edit
@@ -15,6 +18,12 @@ pub(crate) fn plan(
     let after = split_lines(after);
     let mut lines = split_lines(before);
     let mut edits = Vec::new();
+
+    // A search can't find a blank line, so the whole file is one edit.
+    let is_all_blank = |lines: &[String]| lines.iter().all(|line| is_blank(line));
+    if !lines.is_empty() && is_all_blank(&lines) && !is_all_blank(&after) {
+        return Ok(vec![Edit::ReplaceAll { new: after }]);
+    }
 
     for hunk in Hunk::merge_close(hunks).into_iter().rev() {
         let (Some(old), Some(new)) = (lines.get(hunk.old.clone()), after.get(hunk.new.clone()))

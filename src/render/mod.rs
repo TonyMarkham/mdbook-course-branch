@@ -215,6 +215,13 @@ fn edit_block(path: &str, edit: &Edit) -> Block {
                 .tell(&format!("Find this code, near line {line}, and delete it"))
                 .show(FIND_STYLE, path, find),
         ),
+        Edit::ReplaceAll { new } => (
+            "replace",
+            "Replace everything",
+            steps
+                .tell("Replace everything in the file with this")
+                .show(PASTE_STYLE, path, new),
+        ),
     };
 
     Block {
